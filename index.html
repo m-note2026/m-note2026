@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ssh love@monthsary</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b0f0c;
+      color: #4af626;
+      font-family: "Courier New", Consolas, monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .terminal {
+      width: 100%;
+      max-width: 680px;
+      background: #101612;
+      border: 1px solid #2b4d25;
+      border-radius: 10px;
+      box-shadow: 0 0 25px rgba(74, 246, 38, 0.12);
+      overflow: hidden;
+    }
+    .topbar {
+      background: #1a241d;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #2b4d25;
+      font-size: 13px;
+      color: #9ed493;
+    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+    .red { background: #ff5f56; }
+    .yellow { background: #ffbd2e; }
+    .green { background: #27c93f; }
+    .content {
+      padding: 22px;
+      min-height: 300px;
+      line-height: 1.7;
+      font-size: 15px;
+      white-space: pre-wrap;
+    }
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #4af626;
+      color: #4af626;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      width: 160px;
+      padding: 4px;
+    }
+    button {
+      background: #1f3b1a;
+      color: #4af626;
+      border: 1px solid #4af626;
+      padding: 5px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    button:hover { background: #2f5927; }
+    .error { color: #ff6b6b; margin-top: 8px; font-size: 13px; }
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 15px;
+      background: #4af626;
+      animation: blink 1s infinite;
+      vertical-align: middle;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div class="terminal">
+    <div class="topbar">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span style="margin-left: 8px;">bash — love@monthsary:~</span>
+    </div>
+    <div class="content" id="screen">
+      <div id="auth-box">
+        <div>$ ssh love@monthsary.local</div>
+        <div>[INFO] Private connection required.</div>
+        <div>Enter passcode to decrypt message:</div>
+        <div class="input-row">
+          <span>></span>
+          <input type="password" id="pass" placeholder="****" autofocus />
+          <button onclick="unlock()">Login</button>
+        </div>
+        <div id="err" class="error"></div>
+      </div>
+      <div id="output" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script>
+    const PASS = "1723"; // ဒီမှာ ကိုယ်လိုချင်တဲ့ passcode ပြောင်းပါ
+
+    const lines = [
+      "$ access granted. decrypting message...",
+      "[OK] Loading memories from this month...",
+      "[OK] Compiling inside jokes...",
+      "",
+      "Happy Monthsary, my favorite person!",
+      "----------------------------------------",
+      "Thank you for being my safe place, my best",
+      "bug fixer, and the reason I smile every day.",
+      "",
+      "System Status: Still falling for you 100%.",
+      "Next Update: Many more months together.",
+      "",
+      "$ sudo apt-get hug --from=me",
+      "[SUCCESS] 1x Free Date & Coffee Coupon unlocked!",
+      "",
+      "— Love, Me"
+    ];
+
+    document.getElementById("pass").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") unlock();
+    });
+
+    function unlock() {
+      const val = document.getElementById("pass").value.trim();
+      const err = document.getElementById("err");
+      if (val !== PASS) {
+        err.textContent = "[DENIED] Incorrect passcode. Hint: our special date!";
+        return;
+      }
+      document.getElementById("auth-box").style.display = "none";
+      const out = document.getElementById("output");
+      out.style.display = "block";
+      typeLines(out, lines, 0, 0);
+    }
+
+    function typeLines(container, arr, lineIdx, charIdx) {
+      if (lineIdx >= arr.length) {
+        const cursor = document.createElement("span");
+        cursor.className = "cursor";
+        container.appendChild(cursor);
+        return;
+      }
+      const line = arr[lineIdx];
+      if (charIdx === 0) {
+        const div = document.createElement("div");
+        div.id = "line-" + lineIdx;
+        container.appendChild(div);
+      }
+      const currentDiv = document.getElementById("line-" + lineIdx);
+      if (charIdx < line.length) {
+        currentDiv.textContent += line[charIdx];
+        setTimeout(() => typeLines(container, arr, lineIdx, charIdx + 1), 32);
+      } else {
+        setTimeout(() => typeLines(container, arr, lineIdx + 1, 0), 220);
+      }
+    }
+  </script>
+</body>
+</html>
+<button onclick="alert('Coupon unlocked: 1x Coffee Date!')">
+  Claim Monthsary Coupon
+</button>
+<img src="pic1.jpg" alt="memory" style="width:100%; max-width:320px; border-radius:8px; margin-top:12px;" />
